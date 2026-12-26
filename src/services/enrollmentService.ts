@@ -87,7 +87,7 @@ export async function createEnrollment(
         persistedTo: 'supabase',
       };
 
-      saveLocalItem(LOCAL_ENROLLMENTS_KEY, record);
+
       return { ok: true, data: record };
     } catch (err) {
       console.error('Unexpected enrollment error:', err);
@@ -158,7 +158,7 @@ export async function createSchoolInquiry(
         createdAt: new Date().toISOString(),
         persistedTo: 'supabase',
       };
-      saveLocalItem(LOCAL_INQUIRIES_KEY, record);
+
       return { ok: true, data: record };
     } catch (err) {
       console.error('Unexpected school inquiry error:', err);
