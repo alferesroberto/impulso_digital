@@ -1,0 +1,196 @@
+.projects-video {
+  background-color: var(--color-bg-page);
+}
+
+.projects-video__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .projects-video__layout {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: var(--space-12);
+  }
+}
+
+.projects-video__copy .section-subtitle {
+  margin-top: var(--space-4);
+}
+
+.projects-video__highlights {
+  list-style: none;
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-ink-body);
+}
+
+.projects-video__highlights li {
+  position: relative;
+  padding-left: 20px;
+  line-height: 1.5;
+}
+
+.projects-video__highlights li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background-color: var(--color-brand-primary);
+}
+
+.projects-video__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+/* Responsive 16:9 video shell */
+.video-shell {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background-color: #163087;
+  box-shadow: var(--shadow-lg);
+}
+
+.video-shell__iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Brand-matched Lite YouTube Poster */
+.video-poster {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: var(--space-5);
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  text-align: center;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(80, 143, 255, 0.55), transparent 48%),
+    linear-gradient(135deg, #325fec 0%, #244bd1 55%, #122770 100%);
+  overflow: hidden;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+@media (min-width: 640px) {
+  .video-poster {
+    padding: var(--space-8);
+    gap: var(--space-5);
+  }
+}
+
+.video-poster:hover .video-poster__play {
+  transform: scale(1.08);
+  background-color: #ffffff;
+  color: var(--color-brand-primary);
+  box-shadow: 0 14px 36px rgba(10, 22, 68, 0.42);
+}
+
+.video-poster__grid {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  opacity: 0.14;
+  background-color: #ffffff;
+  pointer-events: none;
+}
+
+.video-poster__grid--left {
+  left: -24px;
+  bottom: -24px;
+  box-shadow:
+    48px -48px 0 0 rgba(255, 255, 255, 0.55),
+    96px 0 0 0 rgba(255, 255, 255, 0.3);
+}
+
+.video-poster__grid--right {
+  right: -24px;
+  top: -24px;
+  box-shadow:
+    -48px 48px 0 0 rgba(255, 255, 255, 0.55),
+    -96px 0 0 0 rgba(255, 255, 255, 0.3);
+}
+
+.video-poster__brand {
+  position: relative;
+  z-index: 1;
+  opacity: 0.94;
+}
+
+.video-poster__play {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  padding-left: 4px;
+  border-radius: var(--radius-full);
+  background-color: rgba(255, 255, 255, 0.94);
+  color: var(--color-brand-primary-dark);
+  box-shadow: 0 10px 28px rgba(10, 22, 68, 0.34);
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+@media (min-width: 640px) {
+  .video-poster__play {
+    width: 78px;
+    height: 78px;
+  }
+}
+
+.video-poster__meta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.video-poster__kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.video-poster__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.8vw, 1.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.video-poster__channel {
+  font-size: var(--text-xs);
+  color: rgba(255, 255, 255, 0.78);
+}

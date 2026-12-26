@@ -1,0 +1,133 @@
+.pillars-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .pillars-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}
+
+.pillar-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-xs);
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.pillar-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.pillar-card__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-brand-soft);
+  color: var(--color-brand-primary);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+.pillar-card__title {
+  font-size: var(--text-lg);
+  font-weight: 800;
+  color: var(--color-ink-strong);
+  line-height: 1.25;
+}
+
+.pillar-card__desc {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  color: var(--color-ink-muted);
+}
+
+/* Competencies Band */
+.competencies-band {
+  margin-top: var(--space-10);
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--color-brand-primary) 0%, #244bd1 100%);
+  color: #ffffff;
+  box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 768px) {
+  .competencies-band {
+    margin-top: var(--space-12);
+    padding: var(--space-8) var(--space-10);
+  }
+}
+
+.competencies-band__header {
+  margin-bottom: var(--space-6);
+}
+
+.competencies-band__title {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.competencies-band__desc {
+  margin-top: 6px;
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.competencies-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+@media (min-width: 640px) {
+  .competencies-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .competencies-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+}
+
+.competency-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 255, 255, 0.12);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.competency-item svg {
+  flex-shrink: 0;
+  color: #b7d3ff;
+}
